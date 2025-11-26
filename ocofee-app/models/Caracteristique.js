@@ -6,6 +6,9 @@ const Caracteristique = sequelize.define('Caracteristique', {
     type: DataTypes.STRING,
     allowNull: false
   }
+}, {
+  tableName: 'Caracteristiques',
+  timestamps: false
 });
 
 module.exports = Caracteristique;

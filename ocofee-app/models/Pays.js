@@ -6,6 +6,9 @@ const Pays = sequelize.define('Pays', {
     type: DataTypes.STRING,
     allowNull: false
   }
+}, {
+  tableName: 'Pays',
+  timestamps: false
 });
 
 module.exports = Pays;

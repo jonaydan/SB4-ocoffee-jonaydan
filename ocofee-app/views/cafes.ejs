@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Nos Cafés - O'Coffee</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h1>Nos Cafés</h1>
+  <div class="cafes-grid">
+    <% if (cafes && cafes.length > 0) { %>
+      <% cafes.forEach(cafe => { %>
+        <div class="cafe-card">
+          <h3><%= cafe.nom %></h3>
+          <p><%= cafe.description %></p>
+          <p>Pays: <%= cafe.Pay ? cafe.Pay.nom : 'Non défini' %></p>
+          <p>Caractéristiques:
+            <% if (cafe.Caracteristiques && cafe.Caracteristiques.length > 0) { %>
+              <% cafe.Caracteristiques.forEach(caracteristique => { %>
+                <%= caracteristique.nom %>,
+              <% }); %>
+            <% } else { %>
+              Aucune
+            <% } %>
+          </p>
+          <span class="price"><%= cafe.prix %> €</span>
+        </div>
+      <% }); %>
+    <% } else { %>
+      <p>Aucun café trouvé.</p>
+    <% } %>
+  </div>
+</body>
+</html>

@@ -18,6 +18,9 @@ const CafeCaracteristique = sequelize.define('CafeCaracteristique', {
       key: 'id'
     }
   }
+}, {
+  tableName: 'CafeCaracteristiques',
+  timestamps: false
 });
 
 module.exports = CafeCaracteristique;

@@ -22,6 +22,9 @@ const Cafe = sequelize.define('Cafe', {
     type: DataTypes.BOOLEAN,
     defaultValue: true
   }
+}, {
+  tableName: 'Cafes',
+  timestamps: false
 });
 
 module.exports = Cafe;

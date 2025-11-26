@@ -1,3 +1,10 @@
+const { Sequelize } = require('sequelize');
+const sequelize = new Sequelize('ocoffee_db', 'ocoffee_user', 'ocoffee123', {
+  host: 'localhost',
+  dialect: 'mysql',
+  logging: false
+});
+
 const Pays = require('./Pays');
 const Caracteristique = require('./Caracteristique');
 const Cafe = require('./Cafe');
@@ -15,5 +22,6 @@ module.exports = {
   Pays,
   Caracteristique,
   Cafe,
-  CafeCaracteristique
+  CafeCaracteristique,
+  sequelize
 };
