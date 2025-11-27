@@ -5,23 +5,23 @@ const sequelize = new Sequelize('ocoffee_db', 'ocoffee_user', 'ocoffee123', {
   logging: false
 });
 
-const Pays = require('./Pays');
-const Caracteristique = require('./Caracteristique');
-const Cafe = require('./Cafe');
-const CafeCaracteristique = require('./CafeCaracteristique');
+const Country = require('./country');
+const Coffee = require('./coffee');
+const Category = require('./category');
+const CoffeeCategory = require('./coffee_category');
 
-// Relation entre Café et Pays (1:N)
-Pays.hasMany(Cafe, { foreignKey: 'id_pays' });
-Cafe.belongsTo(Pays, { foreignKey: 'id_pays' });
+// Relation entre Coffee et Country (N:1)
+Country.hasMany(Coffee, { foreignKey: 'country_id' });
+Coffee.belongsTo(Country, { foreignKey: 'country_id' });
 
-// Relation N:M entre Café et Caractéristique
-Cafe.belongsToMany(Caracteristique, { through: CafeCaracteristique, foreignKey: 'id_cafe' });
-Caracteristique.belongsToMany(Cafe, { through: CafeCaracteristique, foreignKey: 'id_caracteristique' });
+// Relation N:M entre Coffee et Category
+Coffee.belongsToMany(Category, { through: CoffeeCategory, foreignKey: 'coffee_id', otherKey: 'category_id' });
+Category.belongsToMany(Coffee, { through: CoffeeCategory, foreignKey: 'category_id', otherKey: 'coffee_id' });
 
 module.exports = {
-  Pays,
-  Caracteristique,
-  Cafe,
-  CafeCaracteristique,
+  Country,
+  Coffee,
+  Category,
+  CoffeeCategory,
   sequelize
 };

@@ -4,14 +4,14 @@ const Cafe = require('./Cafe');
 const Caracteristique = require('./Caracteristique');
 
 const CafeCaracteristique = sequelize.define('CafeCaracteristique', {
-  id_cafe: {
+  coffee_id: {
     type: DataTypes.INTEGER,
     references: {
       model: Cafe,
       key: 'id'
     }
   },
-  id_caracteristique: {
+  caracteristique_id: {
     type: DataTypes.INTEGER,
     references: {
       model: Caracteristique,
@@ -19,8 +19,10 @@ const CafeCaracteristique = sequelize.define('CafeCaracteristique', {
     }
   }
 }, {
-  tableName: 'CafeCaracteristiques',
-  timestamps: false
+  tableName: 'coffee_caracteristique',
+  timestamps: true,
+  createdAt: 'created_at',
+  updatedAt: 'updated_at'
 });
 
 module.exports = CafeCaracteristique;

@@ -1,11 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const { Cafe, Pays, Caracteristique } = require('../models');
+const { Coffee, Country, Category } = require('../models');
 
 // Route pour afficher tous les cafés
 router.get('/', async (req, res) => {
-  const cafes = await Cafe.findAll({
-    include: [Pays, Caracteristique]
+  const cafes = await Coffee.findAll({
+    include: [Country, Category]
   });
   res.render('cafes', { cafes });
 });

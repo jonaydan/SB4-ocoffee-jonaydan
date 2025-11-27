@@ -1,14 +1,17 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
-const Pays = sequelize.define('Pays', {
-  nom: {
+const Country = sequelize.define('Country', {
+  name: {
     type: DataTypes.STRING,
-    allowNull: false
+    allowNull: false,
+    unique: true
   }
 }, {
-  tableName: 'Pays',
-  timestamps: false
+  tableName: 'country',
+  timestamps: true,
+  createdAt: 'created_at',
+  updatedAt: 'updated_at'
 });
 
-module.exports = Pays;
+module.exports = Country;

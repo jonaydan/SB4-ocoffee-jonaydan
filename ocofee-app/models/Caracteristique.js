@@ -2,13 +2,20 @@ const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
 const Caracteristique = sequelize.define('Caracteristique', {
-  nom: {
+  name: {
     type: DataTypes.STRING,
-    allowNull: false
+    allowNull: false,
+    unique: true
+  },
+  description: {
+    type: DataTypes.TEXT,
+    allowNull: true
   }
 }, {
-  tableName: 'Caracteristiques',
-  timestamps: false
+  tableName: 'caracteristique',
+  timestamps: true,
+  createdAt: 'created_at',
+  updatedAt: 'updated_at'
 });
 
 module.exports = Caracteristique;

@@ -1,30 +1,38 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
-const Cafe = sequelize.define('Cafe', {
-  nom: {
+const Coffee = sequelize.define('Coffee', {
+  name: {
     type: DataTypes.STRING,
-    allowNull: false
+    allowNull: false,
+    unique: true
   },
   description: {
     type: DataTypes.TEXT,
     allowNull: true
   },
-  prix: {
-    type: DataTypes.DECIMAL(6, 2),
+  reference: {
+    type: DataTypes.CHAR(9),
+    allowNull: false,
+    unique: true
+  },
+  price_per_kg: {
+    type: DataTypes.DECIMAL,
     allowNull: false
   },
-  image: {
-    type: DataTypes.STRING,
-    allowNull: true
-  },
-  disponible: {
+  available: {
     type: DataTypes.BOOLEAN,
-    defaultValue: true
+    defaultValue: false
+  },
+  country_id: {
+    type: DataTypes.INTEGER,
+    allowNull: false
   }
 }, {
-  tableName: 'Cafes',
-  timestamps: false
+  tableName: 'coffee',
+  timestamps: true,
+  createdAt: 'created_at',
+  updatedAt: 'updated_at'
 });
 
-module.exports = Cafe;
+module.exports = Coffee;
