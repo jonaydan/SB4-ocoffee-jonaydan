@@ -3,7 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <title>Nos Cafés - O'Coffee</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .coffee-card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 16px;
+      width: 300px;
+      display: inline-block;
+      vertical-align: top;
+    }
+    .coffee-card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+  </style>
 </head>
 <body>
   <h1>Nos Cafés</h1>
@@ -11,6 +26,7 @@
     <% if (coffees && coffees.length > 0) { %>
       <% coffees.forEach(coffee => { %>
         <div class="coffee-card">
+          <img src="/images/<%= coffee.reference %>.jpg" alt="<%= coffee.name %>">
           <h3><%= coffee.name %></h3>
           <p><%= coffee.description %></p>
           <p>Pays: <%= coffee.Country ? coffee.Country.name : 'Non défini' %></p>
@@ -24,7 +40,7 @@
             <% } %>
           </p>
           <p>Référence: <%= coffee.reference %></p>
-          <span class="price"><%= coffee.price_per_kg %> €/kg</span>
+          <p><%= coffee.price_per_kg %> €/kg</p>
           <p><%= coffee.available ? 'Disponible' : 'Indisponible' %></p>
         </div>
       <% }); %>
@@ -34,3 +50,4 @@
   </div>
 </body>
 </html>
+
