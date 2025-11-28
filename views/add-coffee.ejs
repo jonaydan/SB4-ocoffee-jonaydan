@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <link rel="stylesheet" href="/style.css">
   <meta charset="UTF-8">
   <title>Ajouter un Café - O'Coffee</title>
   <style>
@@ -43,15 +44,15 @@
 
     <label for="country_id">Pays :</label>
     <select id="country_id" name="country_id" required>
-      <% countries.forEach(country => { %>
+      <% countries.forEach(function(country) { %>
         <option value="<%= country.id %>"><%= country.name %></option>
       <% }); %>
     </select>
 
     <label>Catégories :</label>
-    <% categories.forEach(category => { %>
+    <% categories.forEach(function(category) { %>
       <div>
-        <input type="checkbox" id="category-<%= category.id %>" name="categories" value="<%= category.id %>">
+        <input type="checkbox" id="category-<%= category.id %>" name="categories[]" value="<%= category.id %>">
         <label for="category-<%= category.id %>"><%= category.name %></label>
       </div>
     <% }); %>

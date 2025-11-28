@@ -1,24 +1,23 @@
 const express = require('express');
-const path = require('path');
 const app = express();
+const path = require('path');
 
-// Configurer EJS comme moteur de template
+// Configuration de base
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
-
-// Servir les fichiers statiques (CSS, images, etc.)
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Middleware pour parser les requêtes POST
+// Middleware pour parser les données de formulaire
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
 // Routes
-const coffeesRouter = require('./routes/coffees');
-app.use('/coffees', coffeesRouter);
+const coffeeRoutes = require('./routes/coffees');
+app.use('/coffees', coffeeRoutes);
 
 // Route pour la page d'accueil
 app.get('/', (req, res) => {
-  res.redirect('/coffees');
+  res.render('index');
 });
 
 // Démarrer le serveur
@@ -26,4 +25,3 @@ const PORT = 3001;
 app.listen(PORT, () => {
   console.log(`Serveur démarré sur http://localhost:${PORT}`);
 });
-
