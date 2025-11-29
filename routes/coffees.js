@@ -136,6 +136,19 @@ router.post('/:id/delete', async (req, res) => {
       }
     }
 
+    router.get('/', async (req, res) => {
+  try {
+    // Récupère tous les cafés avec leurs pays et catégories associés
+    const coffees = await Coffee.findAll({ include: [Country, Category] });
+    // Affiche la vue avec la liste des cafés
+    res.render('coffees/index', { coffees });
+  } catch (error) {
+    console.error("Erreur lors de la récupération des cafés :", error);
+    res.status(500).send("Erreur serveur");
+  }
+});
+
+
     await coffee.destroy();
     res.redirect('/coffees');
   } catch (error) {
