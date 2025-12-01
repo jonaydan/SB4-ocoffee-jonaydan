@@ -1,12 +1,13 @@
 const express = require('express');
-const app = express();
 const path = require('path');
+const app = express();
 
 // Configuration de base
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+
+// Middleware pour servir les fichiers statiques
 app.use(express.static(path.join(__dirname, 'public')));
-app.use('/images', express.static(path.join(__dirname, 'public/images')));
 
 // Middleware pour parser les données de formulaire
 app.use(express.urlencoded({ extended: true }));
@@ -23,6 +24,6 @@ app.get('/', (req, res) => {
 
 // Démarrer le serveur
 const PORT = 3001;
-app.listen(PORT, () => {
-  console.log(`Serveur démarré sur http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Serveur démarré sur http://0.0.0.0:${PORT}`);
 });

@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue des cafés - O'Coffee</title>
+  <style>
+    .articles-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .article-card {
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .article-image img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .article-info {
+      padding: 15px;
+      text-align: center;
+    }
+    .article-name {
+      font-size: 1.2em;
+      margin-bottom: 10px;
+    }
+    .article-price {
+      font-weight: bold;
+      color: #5a3e2b;
+    }
+    .article-button {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 15px;
+      background-color: #8b5a2b;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Catalogue des cafés</h1>
+  <div class="articles-list">
+    <% coffees.forEach(coffee => { %>
+      <div class="article-card">
+        <div class="article-image">
+          <p>Chemin : /images/<%= coffee.image %></p>
+          <img src="http://localhost:3001/images/<%= coffee.image %>" alt="<%= coffee.name %>">
+        </div>
+        <div class="article-info">
+          <h2 class="article-name"><%= coffee.name %></h2>
+          <p><%= coffee.price_per_kg %> €/kg</p>
+          <a href="/coffees/<%= coffee.id %>" class="article-button">Voir le détail</a>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</body>
+</html>

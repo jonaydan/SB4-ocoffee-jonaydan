@@ -49,3 +49,7 @@
 #catalog button {
   margin: 2rem auto 0 auto;
 }
+
+.catalogue-header {
+  background-image: url('/images/catalogue-header.jpg');
+}
