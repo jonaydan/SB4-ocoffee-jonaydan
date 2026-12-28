@@ -1,9 +1,18 @@
 const { Sequelize, DataTypes } = require('sequelize');
-const sequelize = new Sequelize('ocoffee_db', 'ocoffee_user', 'ocoffee123', {
-  host: 'localhost',
-  dialect: 'mysql',
-  logging: false
-});
+
+// Les identifiants de connexion ne doivent pas être écrits en dur dans le code :
+// on les lit dans l'environnement, avec des valeurs de repli pour le développement local.
+const sequelize = new Sequelize(
+  process.env.DB_NAME || 'ocoffee_db',
+  process.env.DB_USER || 'ocoffee_user',
+  process.env.DB_PASSWORD || 'ocoffee123',
+  {
+    host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT) || 3306,
+    dialect: 'mysql',
+    logging: false
+  }
+);
 
 // Définition du modèle Coffee
 const Coffee = sequelize.define('Coffee', {

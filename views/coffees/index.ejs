@@ -51,8 +51,9 @@
     <% coffees.forEach(coffee => { %>
       <div class="article-card">
         <div class="article-image">
-          <p>Chemin : /images/<%= coffee.image %></p>
-          <img src="http://localhost:3001/images/<%= coffee.image %>" alt="<%= coffee.name %>">
+          <!-- URL relative : évite de coder en dur http://localhost:3001, qui cassait
+               les images dès que l'application était servie sur un autre hôte ou port. -->
+          <img src="/images/<%= coffee.image %>" alt="<%= coffee.name %>">
         </div>
         <div class="article-info">
           <h2 class="article-name"><%= coffee.name %></h2>

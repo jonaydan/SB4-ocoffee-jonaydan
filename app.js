@@ -22,8 +22,15 @@ app.get('/', (req, res) => {
   res.render('index');
 });
 
+// Gestionnaire d'erreurs global : sans lui, une erreur non gérée dans une route
+// renvoie une page HTML générique d'Express 5 et laisse la requête sans réponse lisible.
+app.use((err, req, res, next) => {
+  console.error('Erreur non gérée :', err);
+  res.status(err.status || 500).send("Erreur serveur");
+});
+
 // Démarrer le serveur
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Serveur démarré sur http://0.0.0.0:${PORT}`);
 });
